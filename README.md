@@ -2,6 +2,7 @@
 
 [![npm version](https://badge.fury.io/js/jsonc-linter.svg)](https://www.npmjs.com/package/jsonc-linter)
 [![CodeQL](https://github.com/bhsd-harry/jsonc-linter/actions/workflows/codeql.yml/badge.svg)](https://github.com/bhsd-harry/jsonc-linter/actions/workflows/codeql.yml)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/501367de4d3244b896b995b40c785f86)](https://app.codacy.com/gh/bhsd-harry/jsonc-linter/dashboard)
 
 > An ultra-lightweight (~3 kB), zero-dependency linter for JSON and JSONC,
 > designed for high-signal syntax and data-safety diagnostics with quick-fix suggestions.

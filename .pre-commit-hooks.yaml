@@ -1,0 +1,7 @@
+- id: jsonc-linter
+  name: jsonc-linter
+  description: Lint JSON and JSONC files with syntax errors and JS-specific data hazards.
+  entry: jsonc-linter
+  language: node
+  language_version: lts
+  files: \.(json|jsonc)$

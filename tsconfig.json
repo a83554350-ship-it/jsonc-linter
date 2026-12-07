@@ -6,8 +6,11 @@
 		"lib": [
 			"ESNext"
 		],
+		"types": [
+			"node"
+		],
 		"target": "ES2019",
-		"module": "es6",
+		"module": "es2020",
 		"declaration": true,
 		"rootDir": "src",
 		"outDir": "dist",

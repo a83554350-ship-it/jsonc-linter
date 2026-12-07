@@ -8,7 +8,10 @@ const oxlintConfig = getOxlintConfig([
 		ignores: ['test/**/*.json'],
 	},
 	{
+		files: ['src/*.ts'],
+		ignores: ['src/cli.ts'],
 		rules: {
+			...browserES10.rules,
 			camelcase: [
 				2,
 				{
@@ -20,10 +23,6 @@ const oxlintConfig = getOxlintConfig([
 			],
 			'unicorn/prefer-string-replace-all': 0,
 		},
-	},
-	{
-		files: ['src/*.ts'],
-		rules: browserES10.rules,
 	},
 	{
 		files: ['src/json_parse.ts'],

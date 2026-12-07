@@ -240,6 +240,7 @@
 		"unicorn/prefer-single-call": "error",
 		"unicorn/prefer-spread": "error",
 		"unicorn/prefer-string-raw": "error",
+		"unicorn/prefer-string-replace-all": "error",
 		"unicorn/prefer-string-starts-ends-with": "error",
 		"unicorn/prefer-ternary": "error",
 		"unicorn/require-module-attributes": "error",
@@ -599,7 +600,8 @@
 				"prefer-object-has-own": "off",
 				"unicorn/prefer-at": "off",
 				"unicorn/prefer-bigint-literals": "off",
-				"unicorn/prefer-object-from-entries": "off"
+				"unicorn/prefer-object-from-entries": "off",
+				"unicorn/prefer-string-replace-all": "off"
 			}
 		},
 		{

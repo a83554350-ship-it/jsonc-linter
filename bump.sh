@@ -12,6 +12,7 @@ else
 	if [[ $? -eq 0 ]]
 	then
 		gsed -i -E "s/\"version\": \".+\"/\"version\": \"$1\"/" package.json
+		gsed -i -E "s/rev: v.+/rev: v$1/" README.md
 		git add -A
 		git commit -m "chore: bump version to $1"
 		git push

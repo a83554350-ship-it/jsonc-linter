@@ -89,6 +89,42 @@ console.log(jsoncDiagnostics);
 */
 ```
 
+## CLI
+
+`jsonc-linter` includes a basic CLI designed for CI/CD pipelines and Git hooks.
+
+```bash
+npx jsonc-linter [options] <file...>
+```
+
+### Options
+
+| Option | Description | Default |
+| :----- | :---------- | :------ |
+| `--json`<br>`--jsonc` | Force modes | Mode is inferred from file extension (.json vs .jsonc) |
+| `-h`, `--help` | Print available options | |
+| `-q`, `--quiet` | Report and exit `1` on errors | Report and exit `1` on errors and warnings |
+| `-v`, `--version` | Print package version | |
+| `--` | End of options | |
+
+### Usage with `pre-commit`
+
+To use `jsonc-linter` with [pre-commit](https://pre-commit.com/), add the
+following to your [`.pre-commit-config.yaml`](https://pre-commit.com/#adding-pre-commit-plugins-to-your-project):
+
+```yaml
+repos:
+  - repo: https://github.com/bhsd-harry/jsonc-linter
+    rev: v0.1.0
+    hooks:
+      - id: jsonc-linter
+	  ## Optional: CLI args
+	  # args: [-q]
+```
+
+Unlike standard `check-json` or `check-json5` hooks, it enforces strict JSONC
+syntax while catching subtle JavaScript data-loss issues.
+
 ## Example Diagnostics & Quick-Fix Suggestions
 
 | Issue | JSON | JSONC | Quick-Fix Suggestion |

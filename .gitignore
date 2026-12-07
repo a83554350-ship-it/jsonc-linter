@@ -1,0 +1,5 @@
+/.vscode/
+/package-lock.json
+dist/
+/.eslintcache
+/.coderabbit.yaml

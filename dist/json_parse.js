@@ -294,6 +294,16 @@ const factory = (jsonc) => {
         if (ch === '_') {
             throwNumericSeparator();
         }
+        else if (ch === 'n' && !/\w/u.test(text.charAt(at))) {
+            error('Bad number', [
+                {
+                    range: [at - 1, at],
+                    text: '',
+                    desc: 'Remove "n"',
+                },
+                suggestString(`${string}n`, from, at),
+            ]);
+        }
         else if (!['.', 'e', 'E'].includes(ch)) {
             const value = Number(string);
             if (!Number.isSafeInteger(value)) {

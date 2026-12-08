@@ -45,12 +45,11 @@
 	},
 	"devDependencies": {
 		"@bhsd/browser": "^2.4.0",
-		"@bhsd/code-standard": "^5.2.1",
+		"@bhsd/code-standard": "^5.3.0",
 		"@bhsd/test-util": "^3.4.0",
-		"@oxlint/migrate": "^1.95.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.16.0",
-		"oxlint": "^1.95.0",
+		"oxlint": "^1.96.0",
 		"typescript": "^6.0.3"
 	},
 	"engines": {

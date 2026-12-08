@@ -710,6 +710,37 @@ describe('quick fix', () => {
 		});
 		hasSuggestions('1e_1', []);
 	});
+	it('BigInt', () => {
+		hasSuggestions('1n', [
+			{
+				range: [1, 2],
+				text: '',
+				desc: 'Remove "n"',
+			},
+			{
+				range: [0, 2],
+				text: '"1n"',
+				desc: 'Convert to string',
+			},
+		]);
+		hasSuggestions('-1n', [
+			{
+				range: [2, 3],
+				text: '',
+				desc: 'Remove "n"',
+			},
+			{
+				range: [0, 3],
+				text: '"-1n"',
+				desc: 'Convert to string',
+			},
+		]);
+		hasSuggestions('[1null]', {
+			range: [2, 2],
+			text: ',',
+			desc: 'Insert comma',
+		});
+	});
 	it('unsafe integer', () => {
 		hasSuggestions('9007199254740992', {
 			range: [0, 16],

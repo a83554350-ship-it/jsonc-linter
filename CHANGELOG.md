@@ -6,6 +6,7 @@
 **Added**
 
 - CLI and [pre-commit](https://pre-commit.com/) hook support
+- Suggestions for invalid numbers with trailing `n` suffix ([BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) literal in JavaScript)
 
 ## 0.0.0
 

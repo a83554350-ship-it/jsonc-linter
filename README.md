@@ -136,6 +136,7 @@ syntax while catching subtle JavaScript data-loss issues.
 | Uppercase literal (`True`, `FALSE`, `Null`) | Error | Error | Convert to lowercase (`true`, `false`, `null`) |
 | Invalid number format (`01`, `+1`, `.5`) | Error | Error | Normalize number |
 | Non-standard number (`0xFF`, `0b10`, `1_000`) | Error | Error | Convert to standard decimal |
+| BigInt literal (`123n`) | Error | Error | Remove trailing `n` or convert to string (`"123"`) |
 | Duplicate object keys | Warning | Warning | |
 | Unsafe integer (`> 2^53 - 1`) or `Infinity` overflow | Warning | Warning | Convert to string |
 | Unescaped control char or invalid Unicode escape | Error | Error | Escape character (`\n`, `\uXXXX`) |

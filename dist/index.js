@@ -1,21 +1,5 @@
 import { jsonParse, jsoncParse } from './json_parse.js';
-/**
- * Split a string into lines and record the start and end positions of each line (internal use only)
- *
- * 按行分割字符串并记录每行的起止位置（仅供内部使用）
- * @param str 字符串
- * @internal
- */
-export const splitLines = (str) => {
-    const lines = [];
-    let start = 0;
-    for (const line of str.split('\n')) {
-        const end = start + line.length;
-        lines.push([line, start, end]);
-        start = end + 1;
-    }
-    return lines;
-};
+import { splitLines } from './util.js';
 const mt2num = (mt) => mt && Number(mt[1]);
 const formatJsonError = (str, errors) => {
     var _a;

@@ -1,4 +1,16 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 0.2.0
+
+*2026-12-12*
+
+**Added**
+
+- Improved JSDoc annotations for exported functions and types
+
+**Removed**
+
+- Internal function `splitLines` that was unintentionally exported
+
 ## 0.1.0
 
 *2026-12-09*

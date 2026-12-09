@@ -12,15 +12,6 @@ const oxlintConfig = getOxlintConfig([
 		ignores: ['src/cli.ts'],
 		rules: {
 			...browserES10.rules,
-			camelcase: [
-				2,
-				{
-					allow: [
-						'json_parse',
-						'jsonc_parse',
-					],
-				},
-			],
 			'unicorn/prefer-string-replace-all': 0,
 		},
 	},

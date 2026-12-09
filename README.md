@@ -5,7 +5,8 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/501367de4d3244b896b995b40c785f86)](https://app.codacy.com/gh/bhsd-harry/jsonc-linter/dashboard)
 
 > An ultra-lightweight (~3 kB), zero-dependency linter for JSON and JSONC,
-> designed for high-signal syntax and data-safety diagnostics with quick-fix suggestions.
+> designed for high-signal syntax and data-integrity diagnostics with quick-fix
+> suggestions.
 
 Built for browser editors (such as [CodeMirror](https://codemirror.net/)), web
 playgrounds, and edge runtimes where bundle size and actionable diagnostics

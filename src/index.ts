@@ -1,16 +1,64 @@
-import {json_parse, jsonc_parse} from './json_parse.js';
+import {jsonParse, jsoncParse} from './json_parse.js';
 import type {JsonSyntaxError, ExtendedJsonSyntaxError, QuickFix} from './json_parse.js';
 export type {QuickFix};
 
 export interface JsonError {
+
+	/**
+	 * Syntax error or data integrity warning
+	 *
+	 * 语法错误或数据完整性警告
+	 */
 	severity: 'error' | 'warning';
 	message: string;
+
+	/**
+	 * 1-based line number
+	 *
+	 * 从1开始的行号
+	 */
 	line: number;
+
+	/**
+	 * 1-based column number
+	 *
+	 * 从1开始的列号
+	 */
 	column: number;
+
+	/**
+	 * 1-based line number
+	 *
+	 * 从1开始的行号
+	 */
 	endLine?: number;
+
+	/**
+	 * 1-based column number
+	 *
+	 * 从1开始的列号
+	 */
 	endColumn?: number;
+
+	/**
+	 * 0-based UTF-16 code unit offset in the string
+	 *
+	 * 字符串中的从0开始的UTF-16编码单元偏移量
+	 */
 	from: number;
+
+	/**
+	 * 0-based UTF-16 code unit offset in the string
+	 *
+	 * 字符串中的从0开始的UTF-16编码单元偏移量
+	 */
 	to?: number;
+
+	/**
+	 * Quick-fix suggestions, not intended for auto-fixing
+	 *
+	 * 快速修复建议，但不用于自动修复
+	 */
 	suggestions?: QuickFix[];
 }
 
@@ -63,14 +111,16 @@ const formatJsonError = (str: string, errors: ExtendedJsonSyntaxError[]): JsonEr
 	return errors as JsonError[];
 };
 
+// eslint-disable-next-line jsdoc/require-throws
 /**
- * 使用`JSON.parse()`诊断JSON字符串中的语法错误
- * @param str JSON字符串
- * @param force 是否强制诊断
- * @throws 非语法错误的异常
+ * Diagnose syntax errors in a JSON string using `JSON.parse()`;
+ * it is recommended to use `lintJSON()` instead for more informative diagnostics
+ *
+ * 使用`JSON.parse()`诊断JSON字符串中的语法错误；建议改用`lintJSON()`以获得更丰富的诊断信息
+ * @param str JSON string / JSON字符串
  */
-export const lintJSONNative = (str: string, force?: boolean): JsonError[] => {
-	if (force || str.trim()) {
+export const lintJSONNative = (str: string): JsonError[] => {
+	if (str.trim()) {
 		try {
 			JSON.parse(str);
 		} catch (e) {
@@ -104,19 +154,23 @@ const lintJSONBase = (str: string, parse: (s: string) => void): JsonError[] => {
 };
 
 /**
+ * Diagnose syntax errors in a JSON string
+ *
  * 诊断JSON字符串中的语法错误
- * @param str JSON字符串
+ * @param str JSON string / JSON字符串
  */
 export const lintJSON = (str: string): JsonError[] => {
 	if (!str.trim()) {
 		return [];
 	}
-	const errors = lintJSONBase(str, json_parse);
+	const errors = lintJSONBase(str, jsonParse);
 	return errors[errors.length - 1]?.severity === 'error' ? errors : [...errors, ...lintJSONNative(str)];
 };
 
 /**
+ * Diagnose syntax errors in a JSONC string
+ *
  * 诊断JSONC字符串中的语法错误
- * @param str JSONC字符串
+ * @param str JSONC string / JSONC字符串
  */
-export const lintJSONC = (str: string): JsonError[] => str.trim() ? lintJSONBase(str, jsonc_parse) : [];
+export const lintJSONC = (str: string): JsonError[] => str.trim() ? lintJSONBase(str, jsoncParse) : [];

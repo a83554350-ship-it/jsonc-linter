@@ -7,9 +7,9 @@
 
 	NO WARRANTY EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
 
-	This file creates a json_parse function.
+	This file creates a jsonParse function.
 
-		json_parse(text)
+		jsonParse(text)
 			This method parses a JSON text and throws a SyntaxError exception.
 
 	This is a reference implementation. You are free to copy, modify, or redistribute.
@@ -29,8 +29,26 @@
 */
 
 export interface QuickFix {
+
+	/**
+	 * The range of the text to be replaced, represented as UTF-16 code unit offsets
+	 *
+	 * 待替换文本的范围，以UTF-16编码单元偏移量表示
+	 */
 	readonly range: [number, number];
+
+	/**
+	 * The text to replace the range with
+	 *
+	 * 用于替换的文本
+	 */
 	text: string;
+
+	/**
+	 * A brief description of the quick fix
+	 *
+	 * 快速修复的简要描述
+	 */
 	desc: string;
 }
 export interface JsonSyntaxError {
@@ -74,6 +92,8 @@ const stringify = (c: string): string => {
 
 const toUnicode = (code: number): string =>
 	String.raw`\u${code.toString(16).padStart(4, '0')}`;
+
+const isDigit = (c: string): boolean => c >= '0' && c <= '9';
 
 const factory = (jsonc?: boolean) => {
 	// This is a function that can parse a JSON text.
@@ -144,8 +164,6 @@ const factory = (jsonc?: boolean) => {
 		at = pos;
 		ch = text.charAt(at - 1);
 	};
-
-	const isDigit = (c: string): boolean => c >= '0' && c <= '9';
 
 	const suggestString = (num: string, from: number, to = at - 1): QuickFix => ({
 		range: [from, to],
@@ -357,7 +375,7 @@ const factory = (jsonc?: boolean) => {
 		}
 		if (ch === '_') {
 			throwNumericSeparator();
-		} else if (ch === 'n' && !/\w/u.test(text.charAt(at))) {
+		} else if (ch === 'n' && !/[\w$]/u.test(text.charAt(at))) {
 			error('Bad number', [
 				{
 					range: [at - 1, at],
@@ -859,7 +877,7 @@ const factory = (jsonc?: boolean) => {
 		throwUnexpected(suggestion);
 	};
 
-	// Return the json_parse function. It will have access to all of the above
+	// Return the jsonParse function. It will have access to all of the above
 	// functions and variables.
 
 	return (source: string): void => {
@@ -877,5 +895,5 @@ const factory = (jsonc?: boolean) => {
 	};
 };
 
-export const json_parse = /* #__PURE__ */ factory(),
-	jsonc_parse = /* #__PURE__ */ factory(true);
+export const jsonParse = /* #__PURE__ */ factory(),
+	jsoncParse = /* #__PURE__ */ factory(true);

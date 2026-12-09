@@ -1,7 +1,10 @@
-import { json_parse, jsonc_parse } from './json_parse.js';
+import { jsonParse, jsoncParse } from './json_parse.js';
 /**
- * 按行分割字符串并记录每行的起止位置
+ * Split a string into lines and record the start and end positions of each line (internal use only)
+ *
+ * 按行分割字符串并记录每行的起止位置（仅供内部使用）
  * @param str 字符串
+ * @internal
  */
 export const splitLines = (str) => {
     const lines = [];
@@ -48,14 +51,16 @@ const formatJsonError = (str, errors) => {
     }
     return errors;
 };
+// eslint-disable-next-line jsdoc/require-throws
 /**
- * 使用`JSON.parse()`诊断JSON字符串中的语法错误
- * @param str JSON字符串
- * @param force 是否强制诊断
- * @throws 非语法错误的异常
+ * Diagnose syntax errors in a JSON string using `JSON.parse()`;
+ * it is recommended to use `lintJSON()` instead for more informative diagnostics
+ *
+ * 使用`JSON.parse()`诊断JSON字符串中的语法错误；建议改用`lintJSON()`以获得更丰富的诊断信息
+ * @param str JSON string / JSON字符串
  */
-export const lintJSONNative = (str, force) => {
-    if (force || str.trim()) {
+export const lintJSONNative = (str) => {
+    if (str.trim()) {
         try {
             JSON.parse(str);
         }
@@ -86,19 +91,23 @@ const lintJSONBase = (str, parse) => {
     return [];
 };
 /**
+ * Diagnose syntax errors in a JSON string
+ *
  * 诊断JSON字符串中的语法错误
- * @param str JSON字符串
+ * @param str JSON string / JSON字符串
  */
 export const lintJSON = (str) => {
     var _a;
     if (!str.trim()) {
         return [];
     }
-    const errors = lintJSONBase(str, json_parse);
+    const errors = lintJSONBase(str, jsonParse);
     return ((_a = errors[errors.length - 1]) === null || _a === void 0 ? void 0 : _a.severity) === 'error' ? errors : [...errors, ...lintJSONNative(str)];
 };
 /**
+ * Diagnose syntax errors in a JSONC string
+ *
  * 诊断JSONC字符串中的语法错误
- * @param str JSONC字符串
+ * @param str JSONC string / JSONC字符串
  */
-export const lintJSONC = (str) => str.trim() ? lintJSONBase(str, jsonc_parse) : [];
+export const lintJSONC = (str) => str.trim() ? lintJSONBase(str, jsoncParse) : [];

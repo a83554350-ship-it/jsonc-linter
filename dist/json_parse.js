@@ -7,9 +7,9 @@
 
     NO WARRANTY EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
 
-    This file creates a json_parse function.
+    This file creates a jsonParse function.
 
-        json_parse(text)
+        jsonParse(text)
             This method parses a JSON text and throws a SyntaxError exception.
 
     This is a reference implementation. You are free to copy, modify, or redistribute.
@@ -44,6 +44,7 @@ const stringify = (c) => {
     return c === '"' ? `'"'` : JSON.stringify(c);
 };
 const toUnicode = (code) => String.raw `\u${code.toString(16).padStart(4, '0')}`;
+const isDigit = (c) => c >= '0' && c <= '9';
 const factory = (jsonc) => {
     // This is a function that can parse a JSON text.
     // It is a simple, recursive descent parser.
@@ -97,7 +98,6 @@ const factory = (jsonc) => {
         at = pos;
         ch = text.charAt(at - 1);
     };
-    const isDigit = (c) => c >= '0' && c <= '9';
     const suggestString = (num, from, to = at - 1) => ({
         range: [from, to],
         text: `"${num}"`,
@@ -294,7 +294,7 @@ const factory = (jsonc) => {
         if (ch === '_') {
             throwNumericSeparator();
         }
-        else if (ch === 'n' && !/\w/u.test(text.charAt(at))) {
+        else if (ch === 'n' && !/[\w$]/u.test(text.charAt(at))) {
             error('Bad number', [
                 {
                     range: [at - 1, at],
@@ -794,7 +794,7 @@ const factory = (jsonc) => {
         }
         throwUnexpected(suggestion);
     };
-    // Return the json_parse function. It will have access to all of the above
+    // Return the jsonParse function. It will have access to all of the above
     // functions and variables.
     return (source) => {
         text = source;
@@ -811,4 +811,4 @@ const factory = (jsonc) => {
         }
     };
 };
-export const json_parse = /* #__PURE__ */ factory(), jsonc_parse = /* #__PURE__ */ factory(true);
+export const jsonParse = /* #__PURE__ */ factory(), jsoncParse = /* #__PURE__ */ factory(true);

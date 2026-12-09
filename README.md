@@ -118,8 +118,8 @@ repos:
     rev: v0.1.0
     hooks:
       - id: jsonc-linter
-	  ## Optional: CLI args
-	  # args: [-q]
+      ## Optional: CLI args
+      # - args: [-q]
 ```
 
 Unlike standard `check-json` or `check-json5` hooks, it enforces strict JSONC

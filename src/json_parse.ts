@@ -782,17 +782,19 @@ const factory = (jsonc?: boolean) => {
 				text: ':',
 				desc: 'Insert colon',
 			});
-			if (!key) {
-				warn('Empty key', [], from, to);
-			} else if (keys.has(key)) {
-				const val = keys.get(key)!;
-				if (val !== true) {
-					warn(`Duplicate key ${stringify(key)}`, [], val[0], val[1]);
-					keys.set(key, true);
+			if (key) {
+				const val = keys.get(key);
+				if (val) {
+					if (val !== true) {
+						warn(`Duplicate key ${stringify(key)}`, [], val[0], val[1]);
+						keys.set(key, true);
+					}
+					warn(`Duplicate key ${stringify(key)}`, [], from, to);
+				} else {
+					keys.set(key, [from, to]);
 				}
-				warn(`Duplicate key ${stringify(key)}`, [], from, to);
 			} else {
-				keys.set(key, [from, to]);
+				warn('Empty key', [], from, to);
 			}
 			white();
 			if (ch === '') {

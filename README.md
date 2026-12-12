@@ -128,18 +128,28 @@ syntax while catching subtle JavaScript data-loss issues.
 
 ## Example Diagnostics & Quick-Fix Suggestions
 
+### Syntax Errors
+
 | Issue | JSON | JSONC | Quick-Fix Suggestion |
 | - | :-: | :-: | - |
-| Trailing comma (`[1, 2,]`) | Error | Allowed | Remove trailing comma |
+| Trailing comma (`[1, 2,]`, `{ "foo": 1, }`) | Error | Allowed | Remove trailing comma |
+| Lonely comma in empty container (`[,]`, `{,}`) | Error | Warning<sup><a href="#fn-1">\[1\]</a></sup> | Remove comma |
 | Comments (`// ...`, `/* ... */`) | Error | Allowed | Remove comment |
+| Unclosed block comment (`/* ...`) | Error | Error | Remove or close comment |
 | Unquoted object key (`{ foo: 1 }`) | Error | Error | Wrap key in double quotes (`"foo"`) |
 | Single-quoted string (`'bar'`) | Error | Error | Convert to double quotes (`"bar"`) |
-| Uppercase literal (`True`, `FALSE`, `Null`) | Error | Error | Convert to lowercase (`true`, `false`, `null`) |
-| Invalid number format (`01`, `+1`, `.5`) | Error | Error | Normalize number |
-| Non-standard number (`0xFF`, `0b10`, `1_000`) | Error | Error | Convert to standard decimal |
-| BigInt literal (`123n`) | Error | Error | Remove trailing `n` or convert to string (`"123"`) |
-| Duplicate object keys | Warning | Warning | |
+| Uppercase literal (`TRUE`, `Null`) | Error | Error | Convert to lowercase (`true`, `null`) |
+| Invalid or non-standard number (`01`, `+1`, `.5`, `1.`, `0xFF`, `1_000`, `123n`) | Error | Error | Normalize number or convert to string |
+| Unescaped control character (`U+0000`–`U+001F`) | Error | Error | Escape character (`\n`, `\uXXXX`) |
+| Invalid escape sequence (`\v`, `\x20`, `\u{...}`) | Error | Error | Escape backslash (`\\`) or convert to `\uXXXX` |
+
+<a name="fn-1" id="fn-1"></a><sup>1</sup> Accepted by permissive parsers like
+MediaWiki, though rejected by standard JSONC parsers.
+
+### Semantic Warnings
+
+| Issue | JSON | JSONC | Quick-Fix Suggestion |
+| - | :-: | :-: | - |
+| Duplicate object keys | Warning | Warning | — |
+| Empty object key (`{ "": 1 }`) | Warning | Warning | — |
 | Unsafe integer (`> 2^53 - 1`) or `Infinity` overflow | Warning | Warning | Convert to string |
-| Unescaped control char or invalid Unicode escape | Error | Error | Escape character (`\n`, `\uXXXX`) |
-| Invalid escape sequence | Error | Error | Escape backslash (`\\`) or convert to valid Unicode escape (`\uXXXX`) |
-| Empty object key (`{ "": 1 }`) | Warning | Warning | |

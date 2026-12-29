@@ -375,13 +375,17 @@ const factory = (jsonc) => {
         var _a;
         // When parsing for string values, we must look for " and \ characters.
         if (ch === '"') {
-            let value = '';
+            let value = '', surrogate = -1;
             while (next()) {
                 if (ch === '"') {
+                    if (surrogate !== -1) {
+                        warn('Unpaired surrogate', [], surrogate, at - 1);
+                    }
                     next();
                     return value;
                 }
                 const from = at - 1;
+                let cur;
                 if (ch === '\\') {
                     next();
                     if (ch === 'u') {
@@ -425,10 +429,10 @@ const factory = (jsonc) => {
                             }
                             error('Bad unicode escape', suggestions, from);
                         }
-                        value += String.fromCodePoint(uffff);
+                        cur = String.fromCodePoint(uffff);
                     }
                     else if (escapee.has(ch)) {
-                        value += escapee.get(ch);
+                        cur = escapee.get(ch);
                     }
                     else {
                         const suggestions = [suggestEscape(from)];
@@ -496,8 +500,17 @@ const factory = (jsonc) => {
                     error('Bad control character', suggestions, from, at);
                 }
                 else {
-                    value += ch;
+                    cur = ch;
                 }
+                const isLow = cur >= '\uDC00' && cur <= '\uDFFF';
+                if (surrogate === -1 && isLow) {
+                    warn('Unpaired surrogate', [], from, at);
+                }
+                else if (surrogate !== -1 && !isLow) {
+                    warn('Unpaired surrogate', [], surrogate, from);
+                }
+                surrogate = cur >= '\uD800' && cur <= '\uDBFF' ? from : -1;
+                value += cur;
             }
         }
         else {
@@ -581,7 +594,7 @@ const factory = (jsonc) => {
             suggestion = {
                 range: [at - 1, index],
                 text: w.toLowerCase(),
-                desc: 'Use lowercase',
+                desc: 'Convert to lowercase',
             };
         }
         else if (nullLike.has(lc)) {

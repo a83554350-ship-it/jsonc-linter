@@ -153,3 +153,4 @@ MediaWiki, though rejected by standard JSONC parsers.
 | Duplicate object keys | Warning | Warning | — |
 | Empty object key (`{ "": 1 }`) | Warning | Warning | — |
 | Unsafe integer (`> 2^53 - 1`) or `Infinity` overflow | Warning | Warning | Convert to string |
+| Unpaired unicode surrogate (`\uD83D`, `\uDE00`) | Warning | Warning | — |

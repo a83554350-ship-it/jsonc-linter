@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 0.3.0
+
+*2026-12-30*
+
+**Added**
+
+- Warnings for unpaired unicode surrogates in strings
+
 ## 0.2.0
 
 *2026-12-12*

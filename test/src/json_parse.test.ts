@@ -485,6 +485,21 @@ describe('jsonc-parser', () => {
 	});
 });
 
+describe('own tests', () => {
+	it('unpaired surrogate', () => {
+		isValid(String.raw`"\ud83d\ude00"`);
+		isValid('"😀"');
+		isInvalid(String.raw`"\ud800"`, 'warning');
+		isInvalid('"\uD800"', 'warning');
+		isInvalid(String.raw`"\ud800a"`, 'warning');
+		isInvalid('"\uD800a"', 'warning');
+		isInvalid(String.raw`"\udc00"`, 'warning');
+		isInvalid('"\uDC00"', 'warning');
+		isInvalid(String.raw`"\ud800\ud800"`, 'warning', false, 2);
+		isInvalid(String.raw`{"\ud800": "\udc00"}`, 'warning', false, 2);
+	});
+});
+
 describe('quick fix', () => {
 	it('leading zeros', () => {
 		hasSuggestions('001', {
@@ -845,6 +860,11 @@ describe('quick fix', () => {
 				desc: 'Convert to unicode',
 			},
 		]);
+		hasSuggestions(String.raw`"\u{110000}"`, {
+			range: [1, 1],
+			text: '\\',
+			desc: 'Escape backslash',
+		});
 	});
 	it('bad escaped character', () => {
 		hasSuggestions(String.raw`"\z"`, {
@@ -1019,17 +1039,17 @@ describe('quick fix', () => {
 		hasSuggestions('tRue', {
 			range: [0, 4],
 			text: 'true',
-			desc: 'Use lowercase',
+			desc: 'Convert to lowercase',
 		});
 		hasSuggestions('falsE', {
 			range: [0, 5],
 			text: 'false',
-			desc: 'Use lowercase',
+			desc: 'Convert to lowercase',
 		});
 		hasSuggestions('Null', {
 			range: [0, 4],
 			text: 'null',
-			desc: 'Use lowercase',
+			desc: 'Convert to lowercase',
 		});
 		hasSuggestions('Null$', []);
 	});

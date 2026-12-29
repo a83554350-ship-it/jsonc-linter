@@ -1,6 +1,6 @@
 {
 	"name": "jsonc-linter",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "A lightweight JSON/JSONC linter with rich quick-fix suggestions.",
 	"keywords": [
 		"json",

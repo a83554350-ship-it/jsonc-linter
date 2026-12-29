@@ -146,7 +146,7 @@ const factory = (jsonc?: boolean) => {
 		throw e;
 	};
 
-	const next = (c?: string, suggestion: QuickFix | [] = []): string => {
+	const next = (c?: string, suggestion: QuickFix | QuickFix[] = []): string => {
 		// If a c parameter is provided, verify that it matches the current character.
 
 		if (c && c !== ch) {
@@ -722,10 +722,12 @@ const factory = (jsonc?: boolean) => {
 			next();
 			return; // empty array
 		} else if (jsonc && ch === ',') {
-			warn('Leading comma in array', [suggestNoComma(at - 1), suggestInsertNull()]);
+			const comma = at - 1,
+				suggestions = [suggestNoComma(comma), suggestInsertNull()];
 			next();
 			white();
-			next(']');
+			next(']', suggestions);
+			warn('Leading comma in array', suggestions, comma, comma + 1);
 			return;
 		}
 		let from: number | undefined;

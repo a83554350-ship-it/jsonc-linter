@@ -457,8 +457,8 @@ describe('jsonc-parser', () => {
 	it('parse: array with errors', () => {
 		isInvalid('[,]', 'warning', true);
 		isInvalid('[ 1 2, 3 ]', 'Expected "," or "]" instead of "2"', true);
-		isInvalid('[ ,1, 2, 3 ]', 'Expected "]" instead of "1"', true, 2);
-		isInvalid('[ ,1, 2, 3, ]', 'Expected "]" instead of "1"', true, 2);
+		isInvalid('[ ,1, 2, 3 ]', 'Expected "]" instead of "1"', true);
+		isInvalid('[ ,1, 2, 3, ]', 'Expected "]" instead of "1"', true);
 	});
 
 	it('parse: errors', () => {
@@ -1097,6 +1097,18 @@ describe('quick fix', () => {
 				desc: 'Insert null',
 			},
 		], 'warning', true);
+		hasSuggestions('[, 1]', [
+			{
+				range: [1, 2],
+				text: '',
+				desc: 'Remove comma',
+			},
+			{
+				range: [1, 1],
+				text: 'null',
+				desc: 'Insert null',
+			},
+		], 'error', true);
 		hasSuggestions('[1,]', {
 			range: [2, 3],
 			text: '',

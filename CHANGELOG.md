@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 0.3.0
 
-*2026-12-30*
+*2026-12-29*
 
 **Added**
 
@@ -10,6 +10,7 @@
 **Fixed**
 
 - If the value of an invalid BigInt literal is not a safe integer, the only suggestion will be to convert it to a string
+- No duplicate warning and error for the leading comma in a non-empty array (e.g., `[, 1]`) in JSONC
 
 ## 0.2.0
 

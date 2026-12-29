@@ -295,14 +295,15 @@ const factory = (jsonc) => {
             throwNumericSeparator();
         }
         else if (ch === 'n' && !/[\w$]/u.test(text.charAt(at))) {
-            error('Bad number', [
-                {
+            const suggestions = [suggestString(`${string}n`, from, at)], value = Number(string);
+            if (Number.isSafeInteger(value)) {
+                suggestions.push({
                     range: [at - 1, at],
                     text: '',
                     desc: 'Remove "n"',
-                },
-                suggestString(`${string}n`, from, at),
-            ]);
+                });
+            }
+            error('Bad number', suggestions);
         }
         else if (!['.', 'e', 'E'].includes(ch)) {
             const value = Number(string);

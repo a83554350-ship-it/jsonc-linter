@@ -7,6 +7,10 @@
 
 - Warnings for unpaired unicode surrogates in strings
 
+**Fixed**
+
+- If the value of an invalid BigInt literal is not a safe integer, the only suggestion will be to convert it to a string
+
 ## 0.2.0
 
 *2026-12-12*

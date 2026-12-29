@@ -728,28 +728,33 @@ describe('quick fix', () => {
 	it('BigInt', () => {
 		hasSuggestions('1n', [
 			{
-				range: [1, 2],
-				text: '',
-				desc: 'Remove "n"',
-			},
-			{
 				range: [0, 2],
 				text: '"1n"',
 				desc: 'Convert to string',
 			},
-		]);
-		hasSuggestions('-1n', [
 			{
-				range: [2, 3],
+				range: [1, 2],
 				text: '',
 				desc: 'Remove "n"',
 			},
+		]);
+		hasSuggestions('-1n', [
 			{
 				range: [0, 3],
 				text: '"-1n"',
 				desc: 'Convert to string',
 			},
+			{
+				range: [2, 3],
+				text: '',
+				desc: 'Remove "n"',
+			},
 		]);
+		hasSuggestions('9007199254740992n', {
+			range: [0, 17],
+			text: '"9007199254740992n"',
+			desc: 'Convert to string',
+		});
 		hasSuggestions('[1null]', {
 			range: [2, 2],
 			text: ',',
